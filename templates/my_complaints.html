@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track My Complaints</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 20px 5%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .complaint-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .complaint-card h3 {
+            color: #1d4ed8;
+        }
+
+        /* ALIGNED COMPLAINT DETAILS */
+
+        .detail {
+    display: grid;
+    grid-template-columns: 150px 15px minmax(0, 1fr);
+    gap: 5px;
+    margin: 12px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.detail strong {
+    white-space: nowrap;
+}
+
+.detail .colon {
+    text-align: center;
+}
+
+.detail span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+        .complaint-image-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        .complaint-image-section h4 {
+            margin-top: 0;
+            color: #334155;
+        }
+
+        .complaint-image {
+            display: block;
+            max-width: 100%;
+            width: auto;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-top: 12px;
+        }
+
+        .no-image {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* CURRENT STATUS */
+
+        .tracking {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        .current-status {
+            margin: 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .Pending {
+            color: #b45309;
+        }
+
+        .In-Progress {
+            color: #2563eb;
+        }
+
+        .Resolved {
+            color: #15803d;
+        }
+
+        /* COMPLAINT STATUS TIMELINE */
+
+        .timeline-section {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .timeline-section h4 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 20px;
+            color: #0f172a;
+        }
+
+        .timeline {
+            position: relative;
+            margin-left: 14px;
+            padding-left: 35px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 28px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -45px;
+            top: 5px;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: #16a34a;
+            border: 3px solid #dcfce7;
+        }
+
+        .timeline-status {
+            margin: 0 0 8px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #166534;
+        }
+
+        .timeline-date {
+            margin: 0 0 6px;
+            color: #64748b;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .timeline-message {
+            margin: 0;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .no-history {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* REMOVE COMPLAINT BUTTON */
+
+        .remove-section {
+            display: block;
+            width: 100%;
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        /* REMOVE COMPLAINT BUTTON */
+
+.remove-section {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.remove-section form {
+    display: block;
+    margin: 0;
+}
+
+.remove-btn {
+    display: inline-block;
+    width: auto !important;
+    background: #b91c1c;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    background: #991b1b;
+}
+
+        /* BACK BUTTON */
+
+        .back {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .back:hover {
+            background: #1d4ed8;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media(max-width: 550px) {
+
+            .complaint-card {
+                padding: 18px;
+            }
+
+            .detail {
+                grid-template-columns: 135px minmax(0, 1fr);
+                column-gap: 8px;
+            }
+
+            .detail strong {
+                white-space: nowrap;
+            }
+
+            .tracking {
+                padding: 16px;
+            }
+
+            .timeline-section h4 {
+                font-size: 18px;
+            }
+
+            .timeline-status {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Smart Campus - Complaint Tracking</h2>
+</header>
+
+<div class="container">
+
+    <h2>My Complaints</h2>
+    <p>Track the current status of your submitted complaints.</p>
+
+    {% for complaint in complaints %}
+
+    <div class="complaint-card">
+
+        <h3>{{ complaint.title }}</h3>
+
+        <!-- COMPLAINT DETAILS -->
+
+        <div class="detail">
+    <strong>Complaint ID</strong>
+    <span class="colon">:</span>
+    <span>{{ complaint.id }}</span>
+</div>
+
+<div class="detail">
+    <strong>Category</strong>
+    <span class="colon">:</span>
+    <span>{{ complaint.category }}</span>
+</div>
+
+<div class="detail">
+    <strong>Description</strong>
+    <span class="colon">:</span>
+    <span>{{ complaint.description }}</span>
+</div>
+
+<div class="detail">
+    <strong>Location</strong>
+    <span class="colon">:</span>
+    <span>{{ complaint.location }}</span>
+</div>
+
+<div class="detail">
+    <strong>Submitted Date</strong>
+    <span class="colon">:</span>
+    <span>{{ complaint.created_at }}</span>
+</div>
+
+        <!-- COMPLAINT IMAGE DISPLAY -->
+
+        <div class="complaint-image-section">
+
+            <h4>Complaint Image</h4>
+
+            {% if complaint.image_path %}
+
+                <img
+                    src="{{ url_for('static', filename=complaint.image_path.replace('\\', '/').replace('static/', '')) }}"
+                    alt="Complaint Image"
+                    class="complaint-image"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                >
+
+                <p class="no-image" style="display:none;">
+                    Image file could not be loaded.
+                </p>
+
+            {% else %}
+
+                <p class="no-image">
+                    No image was attached to this complaint.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- CURRENT STATUS -->
+
+        <div class="tracking">
+
+            <p class="current-status">
+                Current Status:
+
+                <span class="{{ complaint.status|replace(' ', '-') }}">
+                    {{ complaint.status }}
+                </span>
+            </p>
+
+            <!-- COMPLAINT STATUS TIMELINE -->
+
+            <div class="timeline-section">
+
+                <h4>Complaint Status Timeline</h4>
+
+                <div class="timeline">
+
+                    <!-- SUBMITTED -->
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot"></div>
+
+                        <h5 class="timeline-status">Submitted</h5>
+
+                        <p class="timeline-date">
+                            <strong>Date &amp; Time:</strong>
+                            {{ complaint.created_at }}
+                        </p>
+
+                        <p class="timeline-message">
+                            Your complaint has been successfully submitted.
+                        </p>
+
+                    </div>
+
+                    <!-- STATUS HISTORY -->
+
+                    {% if complaint.history %}
+
+                        {% for event in complaint.history %}
+
+                            <div class="timeline-item">
+
+                                <div class="timeline-dot"></div>
+
+                                <h5 class="timeline-status">
+                                    {{ event.status }}
+                                </h5>
+
+                                <p class="timeline-date">
+                                    <strong>Date &amp; Time:</strong>
+                                    {{ event.updated_at }}
+                                </p>
+
+                                <p class="timeline-message">
+
+                                    {% if event.status == 'Pending' %}
+
+                                        Your complaint is waiting for admin review.
+
+                                    {% elif event.status == 'In Progress' %}
+
+                                        Your complaint is currently being processed.
+
+                                    {% elif event.status == 'Resolved' %}
+
+                                        Your complaint has been successfully resolved.
+
+                                    {% endif %}
+
+                                </p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p class="no-history">
+                            No status history available for this complaint.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- REMOVE COMPLAINT BUTTON -->
+
+        <div class="remove-section">
+
+            <form
+                method="POST"
+                action="{{ url_for('remove_complaint', complaint_id=complaint.id) }}"
+                onsubmit="return confirm('Are you sure you want to remove this complaint?');"
+            >
+
+                <button type="submit" class="remove-btn">
+                    Remove Complaint
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        <h3>No Complaints Yet</h3>
+        <p>You have not submitted any complaints.</p>
+    </div>
+
+    {% endfor %}
+
+    <a href="{{ url_for('student_dashboard') }}" class="back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+<!-- FLOATING AI CHATBOT -->
+
+{% include 'ai_chatbot.html' %}
+
+</body>
+</html>

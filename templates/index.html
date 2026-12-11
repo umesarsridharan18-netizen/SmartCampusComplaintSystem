@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Campus Complaint Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-image: url("{{ url_for('static', filename='images/campus-bg.jpg') }}");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        nav {
+            background-image: url("{{ url_for('static', filename='images/navbar-bg.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 12px 25px 12px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #94A3B8;
+            position: relative;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .brand h2 {
+            color: #1E293B;
+            font-size: 23px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: auto;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1E293B;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: #475569;
+        }
+
+        /* HAMBURGER BUTTON */
+        .menu-button {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        .menu-button span {
+            width: 18px;
+            height: 1.5px;
+            min-width: 18px;
+            background: #1E293B;
+            border-radius: 2px;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        /* DROPDOWN MENU */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 65px;
+            right: 25px;
+            width: 190px;
+            background: #F1F5F9;
+            border: 1px solid #94A3B8;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            z-index: 200;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 13px 16px;
+            text-decoration: none;
+            color: #1E293B;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .dropdown-menu a:hover {
+            background: #CBD5E1;
+        }
+
+        .menu-icon {
+            margin-right: 9px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 430px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 65px 20px;
+            background: transparent !important;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            background: rgba(255, 255, 255, 0.78);
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+            backdrop-filter: blur(3px);
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            color: #1E293B;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #334155;
+            margin-bottom: 30px;
+        }
+
+        /* LOGIN BUTTONS - VERTICAL ORDER */
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 230px;
+            padding: 13px 23px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .student-btn {
+            background: linear-gradient(
+                135deg,
+                #CBD5E1,
+                #E2E8F0,
+                #A8AEB7
+            );
+            color: #1E293B;
+            border: 1px solid #94A3B8;
+        }
+
+        .admin-btn {
+            background: linear-gradient(
+                135deg,
+                #94A3B8,
+                #CBD5E1,
+                #A8AEB7
+            );
+            color: #1E293B;
+            border: 1px solid #64748B;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 35px 8% 55px;
+            background: transparent !important;
+        }
+
+        .feature-card {
+            flex: 1;
+            min-width: 230px;
+            max-width: 330px;
+            background: rgba(255, 255, 255, 0.86);
+            padding: 30px 22px;
+            text-align: center;
+            border-radius: 14px;
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+            transition: 0.3s;
+            backdrop-filter: blur(3px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+        }
+
+        .feature-card h3 {
+            color: #1E293B;
+            font-size: 20px;
+            margin-bottom: 14px;
+        }
+
+        .feature-card p {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(226, 232, 240, 0.90);
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #CBD5E1;
+            color: #334155;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 600px) {
+            nav {
+                padding: 12px 15px;
+            }
+
+            .brand h2 {
+                font-size: 18px;
+            }
+
+            .brand img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .dropdown-menu {
+                right: 15px;
+            }
+
+            .hero {
+                padding: 40px 15px;
+            }
+
+            .hero-content {
+                padding: 25px 18px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .features {
+                padding: 25px 15px 40px;
+            }
+
+            .feature-card {
+                max-width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="Smart Campus Logo">
+            <h2>Smart Campus</h2>
+        </div>
+
+        <div class="nav-right">
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+            </div>
+
+            <button class="menu-button"
+                    id="menuButton"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="dropdownMenu"
+                    type="button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <!-- DROPDOWN MENU -->
+        <div class="dropdown-menu" id="dropdownMenu">
+            <a href="{{ url_for('settings') }}">
+                <span class="menu-icon">⚙</span>
+                Settings
+            </a>
+
+            <a href="{{ url_for('about_us') }}">
+                <span class="menu-icon">ⓘ</span>
+                About Us
+            </a>
+
+            <a href="{{ url_for('feedback') }}">
+                <span class="menu-icon">✉</span>
+                Feedback
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <h1>Smart Campus Complaint Management System</h1>
+
+            <p>
+                A simple and efficient platform for students to submit,
+                track and manage campus complaints. Our system helps
+                administrators review complaints and resolve campus
+                issues efficiently.
+            </p>
+
+            <!-- THREE VERTICAL BUTTONS -->
+            <div class="buttons">
+
+                <a href="{{ url_for('login') }}"
+                   class="btn student-btn">
+                    Student Login
+                </a>
+
+                <a href="{{ url_for('register') }}"
+                   class="btn student-btn">
+                    Student Register
+                </a>
+
+                <a href="{{ url_for('admin_login') }}"
+                   class="btn admin-btn">
+                    Admin Login
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+
+        <div class="feature-card">
+            <h3>Submit Complaints</h3>
+            <p>
+                Students can easily submit campus-related complaints.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Track Complaints</h3>
+            <p>
+                Students can monitor complaint status and progress.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Admin Dashboard</h3>
+            <p>
+                Administrators can manage complaints and update their status.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Smart Campus Complaint Management System</p>
+    </footer>
+
+    <!-- MENU JAVASCRIPT -->
+    <script>
+        const menuButton = document.getElementById("menuButton");
+        const dropdownMenu = document.getElementById("dropdownMenu");
+
+        menuButton.addEventListener("click", function(event) {
+            event.stopPropagation();
+
+            const isOpen = dropdownMenu.classList.toggle("show");
+
+            menuButton.setAttribute("aria-expanded", isOpen);
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener("click", function(event) {
+            if (
+                !dropdownMenu.contains(event.target) &&
+                !menuButton.contains(event.target)
+            ) {
+                dropdownMenu.classList.remove("show");
+                menuButton.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        // Close menu after selecting a link
+        dropdownMenu.querySelectorAll("a").forEach(function(link) {
+            link.addEventListener("click", function() {
+                dropdownMenu.classList.remove("show");
+                menuButton.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        // Close menu using Escape key
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                dropdownMenu.classList.remove("show");
+                menuButton.setAttribute("aria-expanded", "false");
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Complaint</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* AI WRITING ASSISTANT */
+
+        .ai-writing-box {
+            margin: 20px 0;
+            padding: 18px;
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            border-radius: 12px;
+        }
+
+        .ai-writing-box h3 {
+            color: #334155;
+            margin-top: 0;
+        }
+
+        .ai-writing-box p {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .ai-writing-box button {
+            background: #64748B;
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .ai-writing-box button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #ai-suggestion {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            background: white;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            color: #334155;
+        }
+
+        #use-suggestion {
+            display: none;
+            margin-top: 10px;
+        }
+
+        /* CHARACTER COUNTER */
+
+        #character-counter {
+            text-align: right;
+            color: #64748B;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* IMAGE UPLOAD */
+
+        .image-upload-box {
+            margin-top: 20px;
+            padding: 18px;
+            background: #F1F5F9;
+            border: 1px dashed #94A3B8;
+            border-radius: 10px;
+        }
+
+        .image-upload-box label {
+            display: block;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .image-upload-box input {
+            width: 100%;
+            padding: 10px;
+            background: white;
+            border: 1px solid #CBD5E1;
+            border-radius: 7px;
+        }
+
+        .image-upload-box small {
+            display: block;
+            color: #64748B;
+            margin-top: 10px;
+        }
+
+        #image-preview {
+            display: none;
+            max-width: 100%;
+            max-height: 220px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px solid #CBD5E1;
+            object-fit: contain;
+        }
+
+        /* PREVIEW AND SUBMIT BUTTONS */
+
+        .complaint-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .complaint-buttons button {
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #preview-complaint {
+            background: #CBD5E1;
+            color: #1E293B;
+            border: 1px solid #94A3B8;
+        }
+
+        #preview-complaint:hover {
+            background: #94A3B8;
+        }
+
+        .complaint-buttons button[type="submit"] {
+            background: #64748B;
+            color: white;
+            border: none;
+        }
+
+        .complaint-buttons button[type="submit"]:hover {
+            background: #475569;
+        }
+
+        /* PREVIEW POPUP */
+
+        .preview-popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .preview-content {
+            background: white;
+            padding: 25px;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 14px;
+            color: #1E293B;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        #preview-description {
+            background: #F1F5F9;
+            padding: 12px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin-bottom: 15px;
+        }
+
+        #preview-image {
+            display: none;
+            max-width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin: 10px 0 15px;
+        }
+
+        #close-preview {
+            background: #64748B;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <h1>Submit Complaint</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- IMPORTANT: FORM START -->
+    <form method="POST"
+          enctype="multipart/form-data"
+          id="complaint-form">
+
+        <!-- COMPLAINT TITLE -->
+
+        <input type="text"
+               name="title"
+               id="complaint-title"
+               placeholder="Complaint Title"
+               required>
+
+        <!-- CATEGORY -->
+
+        <select name="category"
+                id="complaint-category"
+                required>
+
+            <option value="">Select Category</option>
+            <option value="Classroom">Classroom</option>
+            <option value="Hostel">Hostel</option>
+            <option value="Transport">Transport</option>
+            <option value="Canteen">Canteen</option>
+            <option value="Computer Lab">Computer Lab</option>
+            <option value="Other">Other</option>
+
+        </select>
+
+        <!-- DESCRIPTION -->
+
+        <textarea name="description"
+                  id="complaint-description"
+                  placeholder="Describe your complaint"
+                  maxlength="1000"
+                  required></textarea>
+
+        <div id="character-counter">
+            0 / 1000 characters
+        </div>
+
+        <!-- AI WRITING ASSISTANT -->
+
+        <div class="ai-writing-box">
+
+            <h3>✨ AI Complaint Writing Assistant</h3>
+
+            <p>
+                Need help writing your complaint?
+                Let AI help you improve your description.
+            </p>
+
+            <button type="button" id="improve-complaint">
+                ✨ Improve My Complaint
+            </button>
+
+            <div id="ai-suggestion"></div>
+
+            <button type="button" id="use-suggestion">
+                Use This Suggestion
+            </button>
+
+        </div>
+
+        <!-- LOCATION -->
+
+        <input type="text"
+               name="location"
+               id="complaint-location"
+               placeholder="Location"
+               required>
+
+        <!-- COMPLAINT IMAGE UPLOAD -->
+
+        <div class="image-upload-box">
+
+            <label for="complaint_image">
+                📷 Attach Complaint Image (Optional)
+            </label>
+
+            <input
+                type="file"
+                id="complaint_image"
+                name="complaint_image"
+                accept="image/png,image/jpeg,image/webp"
+            >
+
+            <small>
+                Allowed formats: JPG, JPEG, PNG and WEBP.
+                Maximum size: 5 MB.
+            </small>
+
+            <img id="image-preview"
+                 alt="Selected complaint image preview">
+
+        </div>
+
+        <!-- PREVIEW AND SUBMIT BUTTONS -->
+
+        <div class="complaint-buttons">
+
+            <button type="button" id="preview-complaint">
+                👁 Preview Complaint
+            </button>
+
+            <button type="submit">
+                Submit Complaint
+            </button>
+
+        </div>
+
+    </form>
+    <!-- FORM END -->
+
+
+    <!-- PREVIEW POPUP -->
+
+    <div id="preview-popup" class="preview-popup">
+
+        <div class="preview-content">
+
+            <h2>Complaint Preview</h2>
+
+            <p>
+                <strong>Title:</strong>
+                <span id="preview-title"></span>
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                <span id="preview-category"></span>
+            </p>
+
+            <p><strong>Description:</strong></p>
+
+            <div id="preview-description"></div>
+
+            <p>
+                <strong>Location:</strong>
+                <span id="preview-location"></span>
+            </p>
+
+            <p><strong>Attached Image:</strong></p>
+
+            <img id="preview-image"
+                 alt="Complaint image preview">
+
+            <p id="no-preview-image">
+                No image attached.
+            </p>
+
+            <button type="button" id="close-preview">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+    <p>
+        <a href="{{ url_for('student_dashboard') }}">
+            Back to Dashboard
+        </a>
+    </p>
+
+</div>
+
+
+<!-- FLOATING AI CHATBOT -->
+
+{% include 'ai_chatbot.html' %}
+
+
+<script>
+
+// =====================================
+// AI COMPLAINT WRITING ASSISTANT
+// =====================================
+
+const improveButton = document.getElementById("improve-complaint");
+const suggestionBox = document.getElementById("ai-suggestion");
+const useButton = document.getElementById("use-suggestion");
+
+const titleInput = document.getElementById("complaint-title");
+const categoryInput = document.getElementById("complaint-category");
+const descriptionInput = document.getElementById("complaint-description");
+
+let currentSuggestion = "";
+
+improveButton.addEventListener("click", async function () {
+
+    const title = titleInput.value.trim();
+    const category = categoryInput.value;
+    const description = descriptionInput.value.trim();
+
+    if (!title || !category || !description) {
+        alert("Please enter the complaint title, category and description first.");
+        return;
+    }
+
+    improveButton.disabled = true;
+    improveButton.textContent = "Please wait...";
+
+    suggestionBox.style.display = "block";
+    suggestionBox.textContent = "AI is preparing your suggestion.";
+
+    useButton.style.display = "none";
+
+    const message = `
+        Improve this college complaint.
+
+        Complaint title: ${title}
+        Current category: ${category}
+        Complaint description: ${description}
+
+        Correct grammar and rewrite the description in clear,
+        simple English. Suggest a suitable category from:
+        Classroom, Hostel, Transport, Canteen,
+        Computer Lab, Other.
+
+        Do not invent any details.
+        Return the improved description and suggested category.
+    `;
+
+    try {
+
+        const response = await fetch("/ai-assistant", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Request failed.");
+        }
+
+        currentSuggestion = data.response || data.message || "";
+
+        suggestionBox.textContent = currentSuggestion;
+
+        if (
+            currentSuggestion &&
+            !currentSuggestion.toLowerCase().includes("not configured yet")
+        ) {
+            useButton.style.display = "inline-block";
+        }
+
+    } catch (error) {
+
+        suggestionBox.textContent = "Error: " + error.message;
+
+    } finally {
+
+        improveButton.disabled = false;
+        improveButton.textContent = "✨ Improve My Complaint";
+
+    }
+
+});
+
+useButton.addEventListener("click", function () {
+
+    if (currentSuggestion) {
+        descriptionInput.value = currentSuggestion;
+        descriptionInput.focus();
+        descriptionInput.dispatchEvent(new Event("input"));
+    }
+
+});
+
+
+// =====================================
+// CHARACTER COUNTER
+// =====================================
+
+const counter = document.getElementById("character-counter");
+
+descriptionInput.addEventListener("input", function () {
+
+    const count = descriptionInput.value.length;
+
+    counter.textContent = count + " / 1000 characters";
+
+    if (count >= 900) {
+        counter.style.color = "#DC2626";
+    } else {
+        counter.style.color = "#64748B";
+    }
+
+});
+
+
+// =====================================
+// IMAGE UPLOAD AND PREVIEW
+// =====================================
+
+const imageInput = document.getElementById("complaint_image");
+const imagePreview = document.getElementById("image-preview");
+
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+
+const allowedImageTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+];
+
+imageInput.addEventListener("change", function () {
+
+    const file = imageInput.files[0];
+
+    imagePreview.style.display = "none";
+    imagePreview.removeAttribute("src");
+
+    if (!file) {
+        return;
+    }
+
+    if (!allowedImageTypes.includes(file.type)) {
+        alert("Please select a JPG, JPEG, PNG or WEBP image.");
+        imageInput.value = "";
+        return;
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+        alert("Image size must not exceed 5 MB.");
+        imageInput.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+        imagePreview.src = event.target.result;
+        imagePreview.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+// =====================================
+// COMPLAINT PREVIEW
+// =====================================
+
+const previewButton = document.getElementById("preview-complaint");
+const previewPopup = document.getElementById("preview-popup");
+const closePreview = document.getElementById("close-preview");
+
+const locationInput = document.getElementById("complaint-location");
+
+const previewImage = document.getElementById("preview-image");
+const noPreviewImage = document.getElementById("no-preview-image");
+
+previewButton.addEventListener("click", function () {
+
+    const title = titleInput.value.trim();
+    const category = categoryInput.value;
+    const description = descriptionInput.value.trim();
+    const location = locationInput.value.trim();
+
+    if (!title || !category || !description || !location) {
+
+        alert("Please fill in all complaint fields before previewing.");
+
+        return;
+    }
+
+    document.getElementById("preview-title").textContent = title;
+    document.getElementById("preview-category").textContent = category;
+    document.getElementById("preview-description").textContent = description;
+    document.getElementById("preview-location").textContent = location;
+
+    const selectedImage = imageInput.files[0];
+
+    if (selectedImage) {
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+            previewImage.src = event.target.result;
+            previewImage.style.display = "block";
+            noPreviewImage.style.display = "none";
+        };
+
+        reader.readAsDataURL(selectedImage);
+
+    } else {
+
+        previewImage.style.display = "none";
+        previewImage.removeAttribute("src");
+        noPreviewImage.style.display = "block";
+
+    }
+
+    previewPopup.style.display = "flex";
+
+});
+
+closePreview.addEventListener("click", function () {
+
+    previewPopup.style.display = "none";
+
+});
+
+previewPopup.addEventListener("click", function (event) {
+
+    if (event.target === previewPopup) {
+        previewPopup.style.display = "none";
+    }
+
+});
+
+
+// =====================================
+// FINAL FORM VALIDATION
+// =====================================
+
+document.getElementById("complaint-form").addEventListener("submit", function (event) {
+
+    const file = imageInput.files[0];
+
+    if (file) {
+
+        if (!allowedImageTypes.includes(file.type)) {
+            alert("Please select a valid JPG, PNG or WEBP image.");
+            event.preventDefault();
+            return;
+        }
+
+        if (file.size > MAX_IMAGE_SIZE) {
+            alert("Image size must not exceed 5 MB.");
+            event.preventDefault();
+            return;
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

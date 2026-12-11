@@ -1,0 +1,16 @@
+# Environment secrets
+.env
+
+# Python virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code settings
+.vscode/
+
+# Uploaded student complaint images
+static/uploads/*
+!static/uploads/.gitkeep

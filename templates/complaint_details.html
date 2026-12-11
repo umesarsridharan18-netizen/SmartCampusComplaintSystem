@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        .detail {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .detail strong {
+            display: block;
+            color: #475569;
+            margin-bottom: 7px;
+        }
+
+        .detail span {
+            color: #0f172a;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Complaint Details</h2>
+
+    <div class="detail">
+        <strong>Complaint ID</strong>
+        <span>{{ complaint.id }}</span>
+    </div>
+
+    <div class="detail">
+        <strong>Student Name</strong>
+        <span>{{ complaint.student_name }}</span>
+    </div>
+
+    <div class="detail">
+        <strong>Student Email</strong>
+        <span>{{ complaint.email }}</span>
+    </div>
+
+    <div class="detail">
+        <strong>Complaint Title</strong>
+        <span>{{ complaint.title }}</span>
+    </div>
+
+    <div class="detail">
+        <strong>Category</strong>
+        <span>{{ complaint.category }}</span>
+    </div>
+
+    <div class="detail">
+        <strong>Description</strong>
+        <span>{{ complaint.description }}</span>
+    </div>
+
+    <div class="detail">
+        <strong>Location</strong>
+        <span>{{ complaint.location }}</span>
+    </div>
+
+    <div class="detail">
+        <strong>Status</strong>
+        <span>{{ complaint.status }}</span>
+    </div>
+
+    <div class="detail">
+        <strong>Submitted Date</strong>
+        <span>{{ complaint.created_at }}</span>
+    </div>
+
+    <a href="{{ url_for('admin_dashboard') }}" class="back">
+        Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

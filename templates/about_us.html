@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us - Smart Campus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #E2E8F0;
+            color: #1E293B;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(
+                135deg, #CBD5E1, #F1F5F9, #A8AEB7
+            );
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #94A3B8;
+        }
+
+        header h1 {
+            font-size: 32px;
+            color: #1E293B;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .about-card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            border: 1px solid #CBD5E1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+        }
+
+        .about-card h2 {
+            color: #334155;
+            margin-bottom: 16px;
+        }
+
+        .about-card p {
+            color: #475569;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .feature {
+            background: #E2E8F0;
+            padding: 22px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+        }
+
+        .feature h3 {
+            color: #334155;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            font-size: 14px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 25px;
+            text-decoration: none;
+            color: #1E293B;
+            font-weight: bold;
+            border-radius: 8px;
+            border: 1px solid #94A3B8;
+            background: linear-gradient(
+                135deg, #CBD5E1, #F1F5F9, #A8AEB7
+            );
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #94A3B8;
+        }
+
+        footer {
+            background: linear-gradient(
+                135deg, #CBD5E1, #F1F5F9, #A8AEB7
+            );
+            text-align: center;
+            padding: 20px;
+            color: #334155;
+            border-top: 1px solid #94A3B8;
+        }
+
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            .about-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>About Smart Campus</h1>
+    </header>
+
+    <main class="container">
+
+        <section class="about-card">
+            <h2>Who We Are</h2>
+
+            <p>
+                Smart Campus Complaint Management System is a
+                web-based platform designed to make campus complaint
+                management easier and more efficient. It provides
+                students with a convenient way to submit complaints
+                and track their progress.
+            </p>
+        </section>
+
+        <section class="about-card">
+            <h2>Our Purpose</h2>
+
+            <p>
+                Our purpose is to provide a simple and organized
+                communication platform between students and
+                administrators. The system helps manage campus-related
+                complaints and makes it easier to monitor their
+                resolution status.
+            </p>
+        </section>
+
+        <section class="about-card">
+            <h2>Our Objectives</h2>
+
+            <div class="feature-list">
+
+                <div class="feature">
+                    <h3>Easy Complaint Submission</h3>
+                    <p>
+                        Allow students to submit campus complaints
+                        through an online platform.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>Complaint Tracking</h3>
+                    <p>
+                        Help students check the current status
+                        of their complaints.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>Efficient Management</h3>
+                    <p>
+                        Help administrators review complaints
+                        and update their status.
+                    </p>
+                </div>
+
+                <div class="feature">
+                    <h3>Better Communication</h3>
+                    <p>
+                        Provide email notifications about
+                        complaint submissions and status updates.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about-card">
+            <h2>Key Features</h2>
+
+            <p>
+                • Student Registration and Login<br>
+                • Online Complaint Submission<br>
+                • Complaint Status Tracking<br>
+                • Admin Dashboard<br>
+                • Complaint Search and Filtering<br>
+                • Excel and PDF Report Export<br>
+                • Email Notifications<br>
+                • AI Complaint Writing Assistant
+            </p>
+        </section>
+
+        <section class="about-card">
+            <h2>Our Goal</h2>
+
+            <p>
+                Our goal is to support a more organized campus
+                environment by making complaint submission,
+                monitoring and management simple and accessible.
+            </p>
+        </section>
+
+        <center>
+            <a href="{{ url_for('home') }}" class="back-button">
+                ← Back to Home
+            </a>
+        </center>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Smart Campus Complaint Management System</p>
+    </footer>
+
+</body>
+</html>

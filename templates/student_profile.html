@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | Smart Campus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f3f4f8;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #34456b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #6578bd;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 7px;
+            background: #6578bd;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4d609f;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #5269a8;
+            text-decoration: none;
+        }
+
+        .message {
+            background: #eef1fa;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            color: #34456b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Profile</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Full Name</label>
+        <input type="text" name="name"
+               value="{{ student.name }}" required>
+
+        <label>Email Address</label>
+        <input type="email"
+               value="{{ student.email }}" readonly>
+
+        <label>Department</label>
+        <input type="text" name="department"
+               value="{{ student.department }}" required>
+
+        <label>Academic Year</label>
+        <input type="number" name="year"
+               min="1" max="6"
+               value="{{ student.year }}" required>
+
+        <hr style="margin-top:25px; border:0; border-top:1px solid #ddd;">
+
+        <h3 style="margin-top:20px; color:#34456b;">
+            Change Password
+        </h3>
+
+        <label>Current Password</label>
+        <input type="password" name="current_password">
+
+        <label>New Password</label>
+        <input type="password" name="new_password">
+
+        <label>Confirm New Password</label>
+        <input type="password" name="confirm_password">
+
+        <button type="submit">Update Profile</button>
+
+    </form>
+
+    <a href="{{ url_for('student_dashboard') }}" class="back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

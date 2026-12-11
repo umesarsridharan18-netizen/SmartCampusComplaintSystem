@@ -1,0 +1,186 @@
+
+<div id="ai-chatbot">
+    <button id="chat-toggle" type="button" aria-label="Open AI assistant">
+        ✨ AI Assistant
+    </button>
+
+    <div id="chat-window" hidden>
+        <div class="chat-header">
+            <span>✨ Smart Campus AI</span>
+            <button id="chat-close" type="button">×</button>
+        </div>
+
+        <div id="chat-messages">
+            <div class="bot-message">
+                Hello! How can I help you with your campus complaint?
+            </div>
+        </div>
+
+        <form id="chat-form">
+            <input
+                id="chat-input"
+                type="text"
+                placeholder="Type your message..."
+                maxlength="2000"
+                required
+            >
+            <button type="submit">Send</button>
+        </form>
+    </div>
+</div>
+
+<style>
+#chat-toggle {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: linear-gradient(135deg, #CBD5E1, #94A3B8);
+    color: #1E293B;
+    padding: 14px 22px;
+    border: 1px solid #94A3B8;
+    border-radius: 30px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+#chat-window {
+    position: fixed;
+    right: 25px;
+    bottom: 85px;
+    width: 330px;
+    height: 420px;
+    background: white;
+    border: 1px solid #CBD5E1;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #0002;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+#chat-window[hidden] {
+    display: none;
+}
+
+.chat-header {
+    background: linear-gradient(135deg, #CBD5E1, #94A3B8);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+#chat-messages {
+    height: 295px;
+    padding: 12px;
+    overflow-y: auto;
+}
+
+.bot-message, .user-message {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: #E2E8F0;
+    color: #1E293B;
+}
+
+.user-message {
+    background: #DBEAFE;
+    text-align: right;
+}
+
+#chat-form {
+    display: flex;
+    padding: 10px;
+    gap: 5px;
+}
+
+#chat-input {
+    width: 75%;
+    padding: 9px;
+}
+
+#chat-form button {
+    background: #64748B;
+    color: white;
+    border: none;
+    padding: 9px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+</style>
+
+
+<script>
+const toggle = document.getElementById("chat-toggle");
+const windowBox = document.getElementById("chat-window");
+const closeButton = document.getElementById("chat-close");
+const chatForm = document.getElementById("chat-form");
+const chatInput = document.getElementById("chat-input");
+const messages = document.getElementById("chat-messages");
+
+toggle.addEventListener("click", () => {
+    windowBox.hidden = false;
+    toggle.hidden = true;
+});
+
+closeButton.addEventListener("click", () => {
+    windowBox.hidden = true;
+    toggle.hidden = false;
+});
+
+chatForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const message = chatInput.value.trim();
+    if (!message) return;
+
+    addMessage(message, "user-message");
+    chatInput.value = "";
+
+    const loading = addMessage("Thinking...", "bot-message");
+
+    try {
+        const response = await fetch("/ai-assistant", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({ prompt: message })
+        });
+
+        const responseText = await response.text();
+
+        let data;
+
+        try {
+            data = JSON.parse(responseText);
+        } catch {
+            throw new Error(
+                "Server returned an unexpected response. HTTP status: " +
+                response.status
+            );
+        }
+
+        if (!response.ok) {
+            throw new Error(data.message || "HTTP error: " + response.status);
+        }
+
+        loading.textContent =
+            data.response || data.message || "No response received.";
+
+    } catch (error) {
+        console.error("AI Assistant Error:", error);
+        loading.textContent = "Error: " + error.message;
+    }
+});
+
+function addMessage(text, className) {
+    const message = document.createElement("div");
+    message.className = className;
+    message.textContent = text;
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+    return message;
+}
+</script>
